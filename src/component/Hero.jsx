@@ -32,8 +32,9 @@ const Hero = () => {
            <Heading text="Southbangla Polytechnic Institute " className="text-center text-white"/>
 
           
-
-
+<p className="text-center text-white text-xl font-normal font-pop">
+            Empowering students with practical skills and knowledge for a brighter future.
+          </p>
     
           
 
