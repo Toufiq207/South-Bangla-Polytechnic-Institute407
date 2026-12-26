@@ -16,9 +16,9 @@ const Hero = () => {
 
               <h1 className="text-4xl md:text-5xl font-bold font-pop">
                 Southbangla
-                <span className="text-blue-500"> Polytechnic </span>
+                 Polytechnic 
                 <br />
-                <span className="text-yellow-400">Institute</span>
+                <span >Institute</span>
               </h1>
 
               <p className="text-lg md:text-xl font-normal font-pop leading-8 pt-4">
