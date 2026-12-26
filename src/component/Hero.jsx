@@ -1,6 +1,7 @@
 import React from "react";
 import Container from "./Container";
 import banner from "../assets/banner/bannerone.jpeg";
+import Button from "./Button";
 
 const Hero = () => {
   return (
@@ -27,7 +28,7 @@ const Hero = () => {
               </p>
 
               <div className="flex gap-4 mt-7">
-                <a
+                {/* <a
                   href="#courses"
                   className="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 duration-300"
                 >
@@ -39,7 +40,10 @@ const Hero = () => {
                   className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md hover:bg-blue-600 hover:text-white duration-300"
                 >
                   Contact Us
-                </a>
+                </a> */}
+
+                <Button text=" Explore Courses"></Button>
+                <Button text="Contact Us"></Button>
               </div>
 
             </div>
