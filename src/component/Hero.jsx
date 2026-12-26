@@ -8,14 +8,17 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
-
+import banner from "../assets/banner/bannerone.jpeg";
 
 const Hero = () => {
   return (
     <section id="home"
-     className="bg-[#00000080]"
+    style={{ backgroundImage: `url(${banner})` }}
+      className="bg-cover bg-center bg-no-repeat"
     >
-      <Container className="py-40">
+      <div className="w-full bg-[#00000080]">
+
+        <Container className="py-40">
 
        
        
@@ -49,6 +52,7 @@ const Hero = () => {
        
 
       </Container>
+      </div>
     </section>
   );
 };
