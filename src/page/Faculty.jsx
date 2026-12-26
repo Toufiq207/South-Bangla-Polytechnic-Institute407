@@ -53,7 +53,7 @@ const Faculty = () => {
         <Image
           src={item.img}
           alt={item.name}
-          className="h-[280px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-[280px] w-full object-cover transition-transform duration-500 group-hover:scale-105 rounded-full"
         />
 
         <span className="absolute bottom-3 left-3 rounded-full bg-red-500 px-4 py-1.5 text-sm font-medium text-white shadow">

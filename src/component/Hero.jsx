@@ -29,7 +29,7 @@ const Hero = () => {
       
 
           
-           <Heading text="South Bangla  Polytechnic Institute " className="text-center text-white"/>
+           <Heading text="Southbangla Polytechnic Institute " className="text-center text-white"/>
 
           
 
