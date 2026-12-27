@@ -15,6 +15,7 @@ import {
   FiShield,
   FiDollarSign,
 } from "react-icons/fi";
+import { Departmetcard } from "./Departmetcard";
 
 const Hero = () => {
   return (
@@ -210,8 +211,10 @@ const Hero = () => {
           </div>
 
         </div>
-
+ <Departmetcard/>
       </Container>
+
+      
     </section>
   );
 };
