@@ -101,6 +101,10 @@ const Hero = () => {
     },
   ];
 
+  {/* TYPEWRITER DESCRIPTION */}
+const description =
+  "Build your future with quality technical education, practical training, and industry-focused skills. Learn from experienced instructors, develop real-world expertise, and prepare confidently for your professional career.";
+
   return (
     <>
       {/* ================= HERO SECTION ================= */}
@@ -176,11 +180,21 @@ Shaping Tomorrow SBPI</span>
     delay: 3.2,
     ease: "easeOut",
   }}
-  className="mt-6 max-w-xl rounded-2xl bg-[#9CA7BD] pl-4 p-4 text-base leading-7 text-white"
+  className="mt-6 max-w-xl rounded-2xl bg-[#081329] p-4 text-base leading-7 text-white shadow-xl shadow-cyan-900/30"
 >
-  Build your future with quality technical education, practical training,
-  and industry-focused skills. Learn from experienced instructors, develop
-  real-world expertise, and prepare confidently for your professional career.
+  {description.split("").map((letter, index) => (
+    <motion.span
+      key={index}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{
+        delay: 4 + index * 0.025,
+        duration: 0.02,
+      }}
+    >
+      {letter}
+    </motion.span>
+  ))}
 </motion.p>
               {/* BUTTONS */}
         {/* ANIMATED BUTTONS */}
