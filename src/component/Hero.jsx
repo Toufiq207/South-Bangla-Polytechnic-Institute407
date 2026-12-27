@@ -167,47 +167,124 @@ Shaping Tomorrow SBPI</span>
 </motion.h1>
 
               {/* DESCRIPTION */}
-              <p className="mt-6 max-w-xl text-base leading-7 text-white bg-[#9CA7BD] pl-4">
-                Build your future with quality technical education, practical training, and industry-focused skills. Learn from experienced instructors, develop real-world expertise, and prepare confidently for your professional career.
-              </p>
-
+             {/* ANIMATED DESCRIPTION */}
+<motion.p
+  initial={{ opacity: 0, y: 40 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{
+    duration: 0.8,
+    delay: 3.2,
+    ease: "easeOut",
+  }}
+  className="mt-6 max-w-xl rounded-2xl bg-[#9CA7BD] pl-4 p-4 text-base leading-7 text-white"
+>
+  Build your future with quality technical education, practical training,
+  and industry-focused skills. Learn from experienced instructors, develop
+  real-world expertise, and prepare confidently for your professional career.
+</motion.p>
               {/* BUTTONS */}
-             <div className="mt-8 flex flex-wrap items-center gap-4">
-
+        {/* ANIMATED BUTTONS */}
+<motion.div
+  initial="hidden"
+  animate="visible"
+  variants={{
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.3,
+        delayChildren: 2,
+      },
+    },
+  }}
+  className="mt-8 flex flex-wrap items-center gap-4"
+>
   {/* First Button */}
-  <Button
-    text="Browse All Courses"
-    icon={<IoSearchOutline size={18} />}
-    arrow={<FaArrowRight size={13} />}
-    variant="primary"
-  />
+  <motion.div
+    variants={{
+      hidden: { opacity: 0, y: 30, scale: 0.9 },
+      visible: {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        transition: { duration: 0.6, ease: "easeOut" },
+      },
+    }}
+  >
+    <Button
+      text="Browse All Courses"
+      icon={<IoSearchOutline size={18} />}
+      arrow={<FaArrowRight size={13} />}
+      variant="primary"
+    />
+  </motion.div>
 
   {/* Second Button */}
-  <Button
-    text="Admission From Film"
-    icon={<FaGraduationCap size={17} />}
-    variant="secondary"
-  />
-
-</div>
+  <motion.div
+    variants={{
+      hidden: { opacity: 0, y: 30, scale: 0.9 },
+      visible: {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        transition: { duration: 0.6, ease: "easeOut" },
+      },
+    }}
+  >
+    <Button
+      text="Admission From Film"
+      icon={<FaGraduationCap size={17} />}
+      variant="secondary"
+    />
+  </motion.div>
+</motion.div>
 
               {/* FEATURES */}
-              <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {features.map((item, index) => (
-                  <div
-                    key={index}
-                    className="group flex cursor-pointer items-center gap-3 rounded-xl p-3 transition-all duration-300 hover:bg-cyan-50"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-xl text-cyan-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-cyan-500 group-hover:text-white">
-                      {item.icon}
-                    </div>
+             {/* ANIMATED FEATURES */}
+<motion.div
+  initial="hidden"
+  animate="visible"
+  variants={{
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.3,
+        delayChildren: 4,
+      },
+    },
+  }}
+  className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2"
+>
+  {features.map((item, index) => (
+    <motion.div
+      key={index}
+      variants={{
+        hidden: {
+          opacity: 0,
+          y: 30,
+        },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.6,
+            ease: "easeOut",
+          },
+        },
+      }}
+      className="group flex cursor-pointer items-center gap-3 rounded-xl p-3 transition-all duration-300 hover:bg-cyan-50"
+    >
+      {/* ICON */}
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-xl text-cyan-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-cyan-500 group-hover:text-white">
+        {item.icon}
+      </div>
 
-                    <h4 className="text-sm font-semibold text-gray-700 transition-all duration-300 group-hover:text-cyan-600">
-                      {item.title}
-                    </h4>
-                  </div>
-                ))}
-              </div>
+      {/* TITLE */}
+      <h4 className="text-sm font-semibold text-gray-700 transition-all duration-300 group-hover:text-cyan-600">
+        {item.title}
+      </h4>
+    </motion.div>
+  ))}
+</motion.div>
             </div>
 
             {/* ================= RIGHT IMAGE COLLAGE ================= */}
