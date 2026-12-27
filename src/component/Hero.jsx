@@ -111,21 +111,23 @@ const Hero = () => {
               {/* WELCOME BADGE */}
               <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-cyan-50 px-4 py-2 text-sm font-semibold text-cyan-600">
                 <FaGraduationCap />
-                <span>Welcome to SBPI</span>
+                <span>Building
+Skills & Innovation,
+Shaping Tomorrow SBPI</span>
               </div>
 
               {/* HEADING */}
               <h1 className="text-4xl font-bold leading-tight text-gray-900 md:text-5xl lg:text-6xl">
-                Build Your Future With
+                Developing
+Technical Skills,
                 <span className="text-cyan-500">
-                  {" "}Professional Skills
+                  {" "}Creating Career Opportunities 2017
                 </span>
               </h1>
 
               {/* DESCRIPTION */}
               <p className="mt-6 max-w-xl text-base leading-7 text-gray-500">
-                Learn practical skills from experienced instructors and
-                prepare yourself for a successful career.
+                Build your future with quality technical education, practical training, and industry-focused skills. Learn from experienced instructors, develop real-world expertise, and prepare confidently for your professional career.
               </p>
 
               {/* BUTTONS */}
@@ -135,10 +137,7 @@ const Hero = () => {
                   <FaArrowRight className="ml-2" />
                 </Button>
 
-                <button className="flex items-center gap-2 rounded-lg border border-gray-300 px-6 py-3 font-semibold text-gray-700 transition-all duration-300 hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-600">
-                  <IoSearchOutline />
-                  Find Courses
-                </button>
+               
               </div>
 
               {/* FEATURES */}
