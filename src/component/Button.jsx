@@ -1,9 +1,14 @@
-import { button } from 'framer-motion/client'
 import React from 'react'
 
-const Button = ({ className,text }) => {
+const Button = ({ className, text, icon, arrow }) => {
   return (
-    <button className={`border border-blue-600 text-blue-600 px-6 py-3 rounded-md hover:bg-blue-600 hover:text-white duration-300 ${className}`}>{text}</button>
+    <button
+      className={`flex items-center justify-center gap-3 px-7 py-4 rounded-xl font-semibold duration-300 hover:scale-105 ${className}`}
+    >
+      {icon}
+      <span>{text}</span>
+      {arrow}
+    </button>
   )
 }
 
