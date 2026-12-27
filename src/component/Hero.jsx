@@ -10,6 +10,10 @@ import {
   FiBookOpen,
   FiCheckCircle,
   FiTrendingUp,
+  FiUsers,
+  FiMonitor,
+  FiShield,
+  FiDollarSign,
 } from "react-icons/fi";
 
 const Hero = () => {
@@ -61,20 +65,49 @@ const Hero = () => {
             </div>
 
             {/* FEATURES */}
-            <div className="mt-10 bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-5">
+            {/* FEATURES */}
+<div className="mt-10 bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-5">
 
-  <div className="grid grid-cols-2 gap-y-5 gap-x-4">
+  <div className="grid grid-cols-2 gap-x-4 gap-y-5">
 
     {[
-      "100% Student Support",
-      "Live & Offline Classes",
-      "Government Certified",
-      "100% Stipend",
+      {
+        title: "100% Student Support",
+        icon: <FiUsers />,
+        color: "text-cyan-500",
+        bg: "bg-cyan-50",
+      },
+      {
+        title: "Live & Offline Classes",
+        icon: <FiMonitor />,
+        color: "text-blue-500",
+        bg: "bg-blue-50",
+      },
+      {
+        title: "Government Certified",
+        icon: <FiShield />,
+        color: "text-emerald-500",
+        bg: "bg-emerald-50",
+      },
+      {
+        title: "100% Stipend",
+        icon: <FiDollarSign />,
+        color: "text-amber-500",
+        bg: "bg-amber-50",
+      },
     ].map((item, index) => (
-      <div key={index} className="flex items-center gap-2">
-        <FiCheckCircle className="text-cyan-500 text-lg shrink-0" />
-        <span className="text-gray-700 font-semibold text-sm">
-          {item}
+      <div
+        key={index}
+        className="group flex items-center gap-3 cursor-pointer"
+      >
+        <div
+          className={`w-9 h-9 min-w-9 rounded-xl ${item.bg} ${item.color} flex items-center justify-center text-xl group-hover:scale-110 transition-all duration-300`}
+        >
+          {item.icon}
+        </div>
+
+        <span className="text-gray-700 font-semibold text-sm leading-5 group-hover:text-cyan-600 transition-colors duration-300">
+          {item.title}
         </span>
       </div>
     ))}
