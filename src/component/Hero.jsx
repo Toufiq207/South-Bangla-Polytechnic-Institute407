@@ -139,6 +139,8 @@ const Hero = () => {
     },
   ];
 
+  
+const departmentTitle = "Explore Our Departments";
   // DESCRIPTION
   const description =
     "Build your future with quality technical education, practical training, and industry-focused skills. Learn from experienced instructors, develop real-world expertise, and prepare confidently for your professional career.";
@@ -560,13 +562,46 @@ const Hero = () => {
 
           <div className="mb-8 text-center">
 
-            <h2 className="text-2xl font-bold text-gray-900 md:text-3xl">
-              Explore Our Departments
-            </h2>
+           <motion.h2
+  className="text-2xl font-bold text-gray-900 md:text-3xl"
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+  variants={{
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.06,
+      },
+    },
+  }}
+>
+  {departmentTitle.split("").map((letter, index) => (
+    <motion.span
+      key={index}
+      variants={{
+        hidden: { opacity: 0 },
+        visible: { opacity: 1 },
+      }}
+    >
+      {letter === " " ? "\u00A0" : letter}
+    </motion.span>
+  ))}
+</motion.h2>
 
-            <p className="mt-2 text-sm text-gray-500">
-              Choose your department and build your career.
-            </p>
+           <motion.p
+  className="mt-2 text-sm text-gray-500"
+  initial={{ opacity: 0, y: 25 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{
+    duration: 0.8,
+    delay: 0.5,
+    ease: "easeOut",
+  }}
+>
+  Choose your department and build your career.
+</motion.p>
 
           </div>
 
