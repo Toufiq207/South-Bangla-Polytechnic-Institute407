@@ -121,7 +121,7 @@ Shaping Tomorrow SBPI</span>
                 Developing
 Technical Skills,
                 <span className="text-cyan-500">
-                  {" "}Creating Career Opportunities 2017
+                  {" "}Creating Career <span className="text-[#160790]">Opportunities 2017</span>
                 </span>
               </h1>
 
