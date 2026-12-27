@@ -571,7 +571,7 @@ const departmentTitle = "Explore Our Departments";
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.06,
+        staggerChildren: 0.10,
       },
     },
   }}
