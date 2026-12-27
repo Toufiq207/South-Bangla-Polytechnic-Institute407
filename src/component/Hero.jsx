@@ -117,12 +117,11 @@ Shaping Tomorrow SBPI</span>
               </div>
 
               {/* HEADING */}
-              <h1 className="text-4xl font-bold leading-tight text-gray-900 md:text-5xl lg:text-6xl">
+              <h1 className="text-4xl font-bold leading-tight text-[] md:text-5xl lg:text-6xl">
                 Developing
 Technical Skills,
                 <span className="text-cyan-500">
-                  {" "}Creating Career <span className="text-[#160790]">Opportunities 2017</span>
-                </span>
+                  {" "}Creating Career  </span> Opportunities 2017
               </h1>
 
               {/* DESCRIPTION */}
