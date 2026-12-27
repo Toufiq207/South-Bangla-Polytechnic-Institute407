@@ -6,6 +6,8 @@ import Button from "./Button";
 import { IoSearchOutline } from "react-icons/io5";
 import { FaArrowRight, FaGraduationCap } from "react-icons/fa";
 
+
+
 import {
   FiAward,
   FiTrendingUp,
@@ -130,14 +132,24 @@ Technical Skills,
               </p>
 
               {/* BUTTONS */}
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Button>
-                  Explore Courses
-                  <FaArrowRight className="ml-2" />
-                </Button>
+             <div className="mt-8 flex flex-wrap items-center gap-4">
 
-               
-              </div>
+  {/* First Button */}
+  <Button
+    text="Browse All Courses"
+    icon={<IoSearchOutline size={18} />}
+    arrow={<FaArrowRight size={13} />}
+    variant="primary"
+  />
+
+  {/* Second Button */}
+  <Button
+    text="Join Free Seminar"
+    icon={<FaGraduationCap size={17} />}
+    variant="secondary"
+  />
+
+</div>
 
               {/* FEATURES */}
               <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
