@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Container from "./Container";
 import Button from "./Button";
 
@@ -17,12 +17,35 @@ import {
   FiPenTool,
   FiDatabase,
   FiSmartphone,
+  FiBookOpen,
 } from "react-icons/fi";
 
 import { Departmetcard } from "./Departmetcard";
-import { motion } from "motion/react";
-import Heading from "../component/Heading"
+import { motion, useAnimate } from "motion/react";
+
 const Hero = () => {
+  // DEPARTMENT SLIDER ANIMATION
+  const [scope, animate] = useAnimate();
+  const animationRef = useRef(null);
+
+  useEffect(() => {
+    animationRef.current = animate(
+      scope.current,
+      { x: ["0%", "-50%"] },
+      {
+        duration: 25,
+        ease: "linear",
+        repeat: Infinity,
+        repeatType: "loop",
+      }
+    );
+
+    return () => {
+      animationRef.current?.stop();
+    };
+  }, [animate, scope]);
+
+  // FEATURES
   const features = [
     {
       title: "100% Student Support",
@@ -42,6 +65,7 @@ const Hero = () => {
     },
   ];
 
+  // DEPARTMENTS
   const departments = [
     {
       dep: "Web Development",
@@ -77,18 +101,20 @@ const Hero = () => {
 
   return (
     <>
-      {/* HERO SECTION */}
+      {/* ================= HERO SECTION ================= */}
       <section id="home" className="overflow-hidden bg-white">
         <Container>
           <div className="grid min-h-[600px] items-center gap-12 py-16 lg:grid-cols-2">
 
             {/* LEFT CONTENT */}
             <div>
+              {/* WELCOME BADGE */}
               <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-cyan-50 px-4 py-2 text-sm font-semibold text-cyan-600">
                 <FaGraduationCap />
                 <span>Welcome to SBPI</span>
               </div>
 
+              {/* HEADING */}
               <h1 className="text-4xl font-bold leading-tight text-gray-900 md:text-5xl lg:text-6xl">
                 Build Your Future With
                 <span className="text-cyan-500">
@@ -96,6 +122,7 @@ const Hero = () => {
                 </span>
               </h1>
 
+              {/* DESCRIPTION */}
               <p className="mt-6 max-w-xl text-base leading-7 text-gray-500">
                 Learn practical skills from experienced instructors and
                 prepare yourself for a successful career.
@@ -121,7 +148,7 @@ const Hero = () => {
                     key={index}
                     className="group flex cursor-pointer items-center gap-3 rounded-xl p-3 transition-all duration-300 hover:bg-cyan-50"
                   >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-50 text-xl text-cyan-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-cyan-500 group-hover:text-white">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-xl text-cyan-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-cyan-500 group-hover:text-white">
                       {item.icon}
                     </div>
 
@@ -133,62 +160,83 @@ const Hero = () => {
               </div>
             </div>
 
-            {/* RIGHT CONTENT */}
-            <div className="relative">
-              <div className="grid grid-cols-2 gap-4">
+            {/* ================= RIGHT IMAGE COLLAGE ================= */}
+            <div className="relative mx-auto w-full max-w-[520px]">
+              <div className="relative h-[380px] w-full sm:h-[430px] lg:h-[480px]">
 
-                <div className="space-y-4 pt-10">
-                  <div className="h-52 overflow-hidden rounded-3xl">
-                    <img
-                      src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
-                      alt="Students learning"
-                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
-                    />
+                {/* MAIN CLASSROOM IMAGE */}
+                <div className="absolute left-[4%] top-[7%] z-10 h-[200px] w-[62%] overflow-hidden rounded-[25px] shadow-lg sm:h-[245px] sm:rounded-[30px]">
+                  <img
+                    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+                    alt="Students learning in classroom"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+                  />
+                </div>
+
+                {/* TOP RIGHT CIRCLE IMAGE */}
+                <div className="absolute right-[2%] top-[4%] z-20 h-[135px] w-[135px] overflow-hidden rounded-full border-[4px] border-white shadow-lg sm:h-[175px] sm:w-[175px] sm:border-[5px]">
+                  <img
+                    src="https://images.unsplash.com/photo-1523240795612-9a054b0db644"
+                    alt="Student group"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+                  />
+                </div>
+
+                {/* BOTTOM LEFT IMAGE */}
+                <div className="absolute bottom-[7%] left-[1%] z-20 h-[115px] w-[47%] overflow-hidden rounded-[25px] shadow-lg sm:h-[145px] sm:rounded-[35px]">
+                  <img
+                    src="https://images.unsplash.com/photo-1523580494863-6f3031224c94"
+                    alt="Graduation ceremony"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+                  />
+                </div>
+
+                {/* BOTTOM RIGHT HEXAGON IMAGE */}
+                <div
+                  className="absolute bottom-[2%] right-[2%] z-10 h-[150px] w-[47%] overflow-hidden shadow-lg sm:h-[195px]"
+                  style={{
+                    clipPath:
+                      "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
+                  }}
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846"
+                    alt="Professional achievement"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+                  />
+                </div>
+
+                {/* PLACEMENT RATE CARD */}
+                <div className="absolute left-[40%] top-[46%] z-30 flex items-center gap-2 rounded-xl bg-white p-2 shadow-xl sm:gap-3 sm:rounded-2xl sm:p-4">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 text-lg text-emerald-500 sm:h-11 sm:w-11 sm:rounded-xl sm:text-xl">
+                    <FiTrendingUp />
                   </div>
 
-                  <div className="h-64 overflow-hidden rounded-3xl">
-                    <img
-                      src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
-                      alt="Online education"
-                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
-                    />
+                  <div>
+                    <h3 className="text-base font-bold text-gray-800 sm:text-lg">
+                      78%
+                    </h3>
+                    <p className="text-[10px] font-medium text-gray-500 sm:text-xs">
+                      Placement Rate
+                    </p>
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  <div className="h-64 overflow-hidden rounded-3xl">
-                    <img
-                      src="https://images.unsplash.com/photo-1523240795612-9a054b0db644"
-                      alt="Students studying"
-                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
-                    />
-                  </div>
-
-                  <div className="h-52 overflow-hidden rounded-3xl">
-                    <img
-                      src="https://images.unsplash.com/photo-1516321497487-e288fb19713f"
-                      alt="Professional training"
-                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
-                    />
-                  </div>
+                {/* BLUE BOOK ICON */}
+                <div className="absolute left-0 top-[43%] z-40 flex h-10 w-10 rotate-12 items-center justify-center rounded-xl border-[3px] border-white bg-blue-500 text-xl text-white shadow-lg transition-all duration-300 hover:rotate-0 hover:scale-110 sm:h-12 sm:w-12 sm:text-2xl">
+                  <FiBookOpen />
                 </div>
 
-              </div>
+                {/* LIVE MENTORSHIP LABEL */}
+                <div className="absolute left-[6%] top-[55%] z-30 rounded-full bg-sky-500 px-2 py-1 text-[9px] font-bold text-white shadow-md sm:px-3 sm:text-[10px]">
+                  Live Mentorship
+                </div>
 
-              {/* FLOATING CARD */}
-              <div className="absolute -left-5 top-1/2 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-2xl text-cyan-500">
+                {/* YELLOW AWARD ICON */}
+                <div className="absolute right-0 top-[48%] z-40 flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-white bg-amber-400 text-lg text-white shadow-lg transition-transform duration-300 hover:scale-110 sm:h-12 sm:w-12 sm:text-xl">
                   <FiAward />
                 </div>
 
-                <div>
-                  <h3 className="text-lg font-bold text-gray-800">
-                    100%
-                  </h3>
-                  <p className="text-xs text-gray-500">
-                    Quality Training
-                  </p>
-                </div>
               </div>
             </div>
 
@@ -196,7 +244,7 @@ const Hero = () => {
         </Container>
       </section>
 
-      {/* DEPARTMENT SECTION */}
+      {/* ================= DEPARTMENT SECTION ================= */}
       <section className="overflow-hidden bg-gray-50 py-10">
 
         <Container>
@@ -204,31 +252,22 @@ const Hero = () => {
             <h2 className="text-2xl font-bold text-gray-900 md:text-3xl">
               Explore Our Departments
             </h2>
-           
-           
+
             <p className="mt-2 text-sm text-gray-500">
               Choose your department and build your career.
             </p>
           </div>
-
-         
         </Container>
 
-      
+        {/* ANIMATED DEPARTMENT CARDS */}
         <div className="mt-10 overflow-hidden">
 
           <motion.div
+            ref={scope}
             className="flex w-max"
-            initial={{ x: "0%" }}
-            animate={{ x: "-50%" }}
-            transition={{
-              duration: 25,
-              ease: "linear",
-              repeat: Infinity,
-              repeatType: "loop",
-            }}
+            onHoverStart={() => animationRef.current?.pause()}
+            onHoverEnd={() => animationRef.current?.play()}
           >
-
             {/* FIRST ANIMATED SET */}
             <div className="flex shrink-0 gap-5 px-2">
               {departments.map((item, index) => (
@@ -257,8 +296,8 @@ const Hero = () => {
             </div>
 
           </motion.div>
-        </div>
 
+        </div>
       </section>
     </>
   );
