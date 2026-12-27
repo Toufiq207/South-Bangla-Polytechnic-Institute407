@@ -19,7 +19,8 @@ import { Departmetcard } from "./Departmetcard";
 
 const Hero = () => {
   return (
-    <section
+   <div>
+     <section
       id="home"
       className="relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-cyan-50"
     >
@@ -211,11 +212,13 @@ const Hero = () => {
           </div>
 
         </div>
- <Departmetcard/>
+
       </Container>
 
       
     </section>
+     <Departmetcard/>
+   </div>
   );
 };
 
