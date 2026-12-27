@@ -5,10 +5,9 @@ import Button from "./Button";
 
 import { IoSearchOutline } from "react-icons/io5";
 import { FaArrowRight, FaGraduationCap } from "react-icons/fa";
+
 import {
   FiAward,
-  FiBookOpen,
-  
   FiTrendingUp,
   FiUsers,
   FiMonitor,
@@ -19,252 +18,249 @@ import {
   FiDatabase,
   FiSmartphone,
 } from "react-icons/fi";
+
 import { Departmetcard } from "./Departmetcard";
-
-
-
-
-
+import { motion } from "motion/react";
+import Heading from "../component/Heading"
 const Hero = () => {
+  const features = [
+    {
+      title: "100% Student Support",
+      icon: <FiUsers />,
+    },
+    {
+      title: "Live & Offline Classes",
+      icon: <FiMonitor />,
+    },
+    {
+      title: "Government Certified",
+      icon: <FiShield />,
+    },
+    {
+      title: "100% Stipend",
+      icon: <FiDollarSign />,
+    },
+  ];
+
+  const departments = [
+    {
+      dep: "Web Development",
+      para: "Learn Web Development",
+      icon: <FiCode />,
+    },
+    {
+      dep: "Graphic Design",
+      para: "Creative Design Skills",
+      icon: <FiPenTool />,
+    },
+    {
+      dep: "Digital Marketing",
+      para: "Digital Marketing Skills",
+      icon: <FiTrendingUp />,
+    },
+    {
+      dep: "Computer Office",
+      para: "Office Application Training",
+      icon: <FiMonitor />,
+    },
+    {
+      dep: "Database Management",
+      para: "Learn Database Skills",
+      icon: <FiDatabase />,
+    },
+    {
+      dep: "App Development",
+      para: "Mobile App Development",
+      icon: <FiSmartphone />,
+    },
+  ];
+
   return (
-   <div>
-     <section
-      id="home"
-      className="relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-cyan-50 border-b border-black"
-    >
-      <Container className="py-16 md:py-24">
+    <>
+      {/* HERO SECTION */}
+      <section id="home" className="overflow-hidden bg-white">
+        <Container>
+          <div className="grid min-h-[600px] items-center gap-12 py-16 lg:grid-cols-2">
 
-        <div className="flex flex-col lg:flex-row items-center gap-14">
+            {/* LEFT CONTENT */}
+            <div>
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-cyan-50 px-4 py-2 text-sm font-semibold text-cyan-600">
+                <FaGraduationCap />
+                <span>Welcome to SBPI</span>
+              </div>
 
-          {/* LEFT CONTENT */}
-          <div className="w-full lg:w-1/2">
+              <h1 className="text-4xl font-bold leading-tight text-gray-900 md:text-5xl lg:text-6xl">
+                Build Your Future With
+                <span className="text-cyan-500">
+                  {" "}Professional Skills
+                </span>
+              </h1>
 
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-100 text-cyan-700 text-sm font-semibold mb-6">
-              <FaGraduationCap />
-              <span>Building Skills & Innovation,Shaping Tomorrow With SBPI</span>
+              <p className="mt-6 max-w-xl text-base leading-7 text-gray-500">
+                Learn practical skills from experienced instructors and
+                prepare yourself for a successful career.
+              </p>
+
+              {/* BUTTONS */}
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Button>
+                  Explore Courses
+                  <FaArrowRight className="ml-2" />
+                </Button>
+
+                <button className="flex items-center gap-2 rounded-lg border border-gray-300 px-6 py-3 font-semibold text-gray-700 transition-all duration-300 hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-600">
+                  <IoSearchOutline />
+                  Find Courses
+                </button>
+              </div>
+
+              {/* FEATURES */}
+              <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {features.map((item, index) => (
+                  <div
+                    key={index}
+                    className="group flex cursor-pointer items-center gap-3 rounded-xl p-3 transition-all duration-300 hover:bg-cyan-50"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-50 text-xl text-cyan-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-cyan-500 group-hover:text-white">
+                      {item.icon}
+                    </div>
+
+                    <h4 className="text-sm font-semibold text-gray-700 transition-all duration-300 group-hover:text-cyan-600">
+                      {item.title}
+                    </h4>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl xl:text-[58px] font-bold font-pop leading-tight text-gray-900">
-              Developing Technical Skills,
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600">
-                Creating Career Opportunities
-              </span>
-            </h1>
+            {/* RIGHT CONTENT */}
+            <div className="relative">
+              <div className="grid grid-cols-2 gap-4">
 
-            <p className="text-base md:text-lg leading-8 text-gray-600 pt-6 max-w-xl">
-              Empowering students with practical skills, expert guidance
-              and industry-focused training for a brighter future.
-            </p>
+                <div className="space-y-4 pt-10">
+                  <div className="h-52 overflow-hidden rounded-3xl">
+                    <img
+                      src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+                      alt="Students learning"
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+                    />
+                  </div>
 
-            {/* BUTTONS */}
-            <div className="flex flex-wrap items-center gap-4 mt-8">
+                  <div className="h-64 overflow-hidden rounded-3xl">
+                    <img
+                      src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+                      alt="Online education"
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+                    />
+                  </div>
+                </div>
 
-              <Button
-                text="Browse All Courses"
-                icon={<IoSearchOutline className="text-xl" />}
-                arrow={<FaArrowRight className="text-sm" />}
-                className="bg-gradient-to-r from-cyan-500 to-sky-500 text-white shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all"
-              />
+                <div className="space-y-4">
+                  <div className="h-64 overflow-hidden rounded-3xl">
+                    <img
+                      src="https://images.unsplash.com/photo-1523240795612-9a054b0db644"
+                      alt="Students studying"
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+                    />
+                  </div>
 
-              <Button
-                text="Admission from filop"
-                icon={<FaGraduationCap className="text-xl text-sky-400" />}
-                className="bg-[#111827] text-white hover:bg-gray-800 transition-all"
-              />
+                  <div className="h-52 overflow-hidden rounded-3xl">
+                    <img
+                      src="https://images.unsplash.com/photo-1516321497487-e288fb19713f"
+                      alt="Professional training"
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+                    />
+                  </div>
+                </div>
 
-            </div>
-
-            {/* FEATURES */}
-            {/* FEATURES */}
-<div className="mt-10 bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-5">
-
-  <div className="grid grid-cols-2 gap-x-4 gap-y-5">
-
-    {[
-      {
-        title: "100% Student Support",
-        icon: <FiUsers />,
-        color: "text-cyan-500",
-        bg: "bg-cyan-50",
-      },
-      {
-        title: "Live & Offline Classes",
-        icon: <FiMonitor />,
-        color: "text-blue-500",
-        bg: "bg-blue-50",
-      },
-      {
-        title: "Government Certified",
-        icon: <FiShield />,
-        color: "text-emerald-500",
-        bg: "bg-emerald-50",
-      },
-      {
-        title: "100% Stipend",
-        icon: <FiDollarSign />,
-        color: "text-amber-500",
-        bg: "bg-amber-50",
-      },
-    ].map((item, index) => (
-     <div
-  key={index}
-  className="group flex items-center gap-3 cursor-pointer p-3 rounded-xl hover:bg-cyan-50 transition-all duration-300"
->
-  <div
-    className={`w-9 h-9 min-w-9 rounded-xl ${item.bg} ${item.color} flex items-center justify-center text-xl group-hover:scale-110 transition-all duration-300`}
-  >
-    {item.icon}
-  </div>
-
-  <span className="text-gray-700 font-semibold text-sm leading-5 group-hover:text-cyan-600 transition-colors duration-300">
-    {item.title}
-  </span>
-</div>
-    ))}
-
-  </div>
-</div>
-
-          </div>
-
-          {/* RIGHT CONTENT */}
-          <div className="w-full lg:w-1/2 flex justify-center">
-
-            <div className="relative w-full max-w-[540px] h-[420px] sm:h-[480px]">
-
-              {/* MAIN IMAGE FRAME */}
-              <div className="absolute top-[7%] left-[4%] w-[59%] h-[51%] rounded-[32px] overflow-hidden border-[6px] border-white shadow-xl bg-gradient-to-br from-cyan-100 to-sky-200">
-                <img
-                  src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900"
-                  alt="Students learning together"
-                  className="w-full h-full object-cover"
-                />
               </div>
 
-              {/* TOP RIGHT CIRCLE */}
-              <div className="absolute top-[1%] right-[3%] w-[39%] aspect-square rounded-full overflow-hidden border-[7px] border-white shadow-xl">
-                <img
-                  src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=700"
-                  alt="Professional training"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* BOTTOM LEFT IMAGE */}
-              <div className="absolute bottom-[8%] left-[1%] w-[44%] h-[31%] rounded-[30px] overflow-hidden border-[5px] border-white shadow-xl">
-                <img
-                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
-                  alt="Online learning"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* BOTTOM RIGHT HEXAGON */}
-              <div
-                className="absolute bottom-[3%] right-[3%] w-[44%] h-[43%] overflow-hidden shadow-xl"
-                style={{
-                  clipPath:
-                    "polygon(0 15%, 100% 0, 100% 76%, 50% 100%, 0 76%)",
-                }}
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700"
-                  alt="Team collaboration"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* PLACEMENT RATE CARD */}
-              <div className="absolute top-[45%] left-[39%] z-30 bg-white rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3 border border-gray-100">
-
-                <div className="w-11 h-11 rounded-xl bg-emerald-100 flex items-center justify-center">
-                  <FiTrendingUp className="text-emerald-500 text-2xl" />
+              {/* FLOATING CARD */}
+              <div className="absolute -left-5 top-1/2 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-2xl text-cyan-500">
+                  <FiAward />
                 </div>
 
                 <div>
-                  <h3 className="text-gray-900 font-bold text-xl leading-5">
-                    78%
+                  <h3 className="text-lg font-bold text-gray-800">
+                    100%
                   </h3>
-                  <p className="text-gray-500 text-xs whitespace-nowrap mt-1">
-                    Placement Rate
+                  <p className="text-xs text-gray-500">
+                    Quality Training
                   </p>
                 </div>
-
               </div>
-
-              {/* LIVE MENTORSHIP */}
-              <div className="absolute top-[50%] left-[-2%] z-30">
-
-                <div className="w-12 h-12 rounded-2xl bg-sky-500 border-4 border-white shadow-lg rotate-12 flex items-center justify-center">
-                  <FiBookOpen className="text-white text-2xl" />
-                </div>
-
-                <span className="absolute left-7 top-10 bg-sky-500 text-white text-[10px] font-bold px-3 py-1.5 rounded-md whitespace-nowrap shadow-lg">
-                  Live Mentorship
-                </span>
-
-              </div>
-
-              {/* AWARD ICON */}
-              <div className="absolute top-[46%] right-[-1%] z-30 w-12 h-12 rounded-full bg-amber-400 border-4 border-white shadow-lg flex items-center justify-center">
-                <FiAward className="text-white text-xl" />
-              </div>
-
-              {/* DECORATIVE CIRCLE */}
-              <div className="absolute top-[25%] left-[70%] w-5 h-5 rounded-full bg-cyan-400 blur-[1px]" />
-
-              <div className="absolute bottom-[2%] left-[53%] w-4 h-4 rounded-full bg-amber-400" />
-
             </div>
 
           </div>
+        </Container>
+      </section>
 
-        </div>
+      {/* DEPARTMENT SECTION */}
+      <section className="overflow-hidden bg-gray-50 py-10">
 
-      </Container>
+        <Container>
+          <div className="mb-8 text-center">
+            <h2 className="text-2xl font-bold text-gray-900 md:text-3xl">
+              Explore Our Departments
+            </h2>
+           
+           
+            <p className="mt-2 text-sm text-gray-500">
+              Choose your department and build your career.
+            </p>
+          </div>
+
+         
+        </Container>
 
       
-    </section>
-     <div className="flex flex-wrap justify-center gap-5 py-10">
+        <div className="mt-10 overflow-hidden">
 
-  <Departmetcard
-    dep="Web Development"
-    para="Learn Web Development"
-    icon={<FiCode/>}
-  />
+          <motion.div
+            className="flex w-max"
+            initial={{ x: "0%" }}
+            animate={{ x: "-50%" }}
+            transition={{
+              duration: 25,
+              ease: "linear",
+              repeat: Infinity,
+              repeatType: "loop",
+            }}
+          >
 
-  <Departmetcard
-    dep="Graphic Design"
-    para="Creative Design Skills"
-    icon={<FiPenTool/>}
-  />
+            {/* FIRST ANIMATED SET */}
+            <div className="flex shrink-0 gap-5 px-2">
+              {departments.map((item, index) => (
+                <Departmetcard
+                  key={index}
+                  dep={item.dep}
+                  para={item.para}
+                  icon={item.icon}
+                />
+              ))}
+            </div>
 
-  <Departmetcard
-    dep="Digital Marketing"
-    para="Digital Marketing Skills"
-    icon={<FiTrendingUp />}
-  />
+            {/* DUPLICATE SET */}
+            <div
+              className="flex shrink-0 gap-5 px-2"
+              aria-hidden="true"
+            >
+              {departments.map((item, index) => (
+                <Departmetcard
+                  key={`duplicate-${index}`}
+                  dep={item.dep}
+                  para={item.para}
+                  icon={item.icon}
+                />
+              ))}
+            </div>
 
-  <Departmetcard
-    dep="Computer Office"
-    para="Office Application Training"
-    icon={<FiMonitor />}
-  />
+          </motion.div>
+        </div>
 
-  <Departmetcard
-    dep="Database Management"
-    para="Learn Database Skills"
-    icon={<FiDatabase />}
-  />
-
-  <Departmetcard
-    dep="App Development"
-    para="Mobile App Development"
-    icon={<FiSmartphone/>}
-  />
-
-</div>
-   </div>
+      </section>
+    </>
   );
 };
 
