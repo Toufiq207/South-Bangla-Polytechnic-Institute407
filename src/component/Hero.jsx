@@ -63,24 +63,24 @@ const Hero = () => {
             {/* FEATURES */}
             <div className="mt-10 bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-5">
 
-              <div className="flex flex-wrap justify-between items-center  gap-y-4">
+  <div className="grid grid-cols-2 gap-y-5 gap-x-4">
 
-                {[
-                  "100% Student Support",
-                  "Live & Offline Classes",
-                  "Government Certified",
-                  "100% Stipend",
-                ].map((item, index) => (
-                  <div key={index} className="flex items-center gap-2">
-                    <FiCheckCircle className="text-cyan-500 text-lg shrink-0" />
-                    <span className="text-gray-700 font-semibold text-sm">
-                      {item}
-                    </span>
-                  </div>
-                ))}
+    {[
+      "100% Student Support",
+      "Live & Offline Classes",
+      "Government Certified",
+      "100% Stipend",
+    ].map((item, index) => (
+      <div key={index} className="flex items-center gap-2">
+        <FiCheckCircle className="text-cyan-500 text-lg shrink-0" />
+        <span className="text-gray-700 font-semibold text-sm">
+          {item}
+        </span>
+      </div>
+    ))}
 
-              </div>
-            </div>
+  </div>
+</div>
 
           </div>
 
