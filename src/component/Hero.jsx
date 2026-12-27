@@ -14,8 +14,16 @@ import {
   FiMonitor,
   FiShield,
   FiDollarSign,
+  FiCode,
+  FiPenTool,
+  FiDatabase,
+  FiSmartphone,
 } from "react-icons/fi";
 import { Departmetcard } from "./Departmetcard";
+
+
+
+
 
 const Hero = () => {
   return (
@@ -217,7 +225,45 @@ const Hero = () => {
 
       
     </section>
-     <Departmetcard/>
+     <div className="flex flex-wrap justify-center gap-5 py-10">
+
+  <Departmetcard
+    dep="Web Development"
+    para="Learn Web Development"
+    icon={<FiCode/>}
+  />
+
+  <Departmetcard
+    dep="Graphic Design"
+    para="Creative Design Skills"
+    icon={<FiPenTool/>}
+  />
+
+  <Departmetcard
+    dep="Digital Marketing"
+    para="Digital Marketing Skills"
+    icon={<FiTrendingUp />}
+  />
+
+  <Departmetcard
+    dep="Computer Office"
+    para="Office Application Training"
+    icon={<FiMonitor />}
+  />
+
+  <Departmetcard
+    dep="Database Management"
+    para="Learn Database Skills"
+    icon={<FiDatabase />}
+  />
+
+  <Departmetcard
+    dep="App Development"
+    para="Mobile App Development"
+    icon={<FiSmartphone/>}
+  />
+
+</div>
    </div>
   );
 };
