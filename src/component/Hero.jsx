@@ -118,16 +118,56 @@ Skills & Innovation,
 Shaping Tomorrow SBPI</span>
               </div>
 
-              {/* HEADING */}
-              <h1 className="text-4xl font-bold leading-tight text-[] md:text-5xl lg:text-6xl">
-                Developing
-Technical Skills,
-                <span className="text-cyan-500">
-                  {" "}Creating Career  </span> Opportunities 2017
-              </h1>
+             {/* ANIMATED HEADING */}
+<motion.h1
+  className="text-4xl font-bold leading-tight text-gray-900 md:text-5xl lg:text-6xl"
+  initial="hidden"
+  animate="visible"
+  variants={{
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.4,
+      },
+    },
+  }}
+>
+  {[
+    "Developing",
+    "Technical",
+    "Skills,",
+    "Creating",
+    "Career",
+    "Opportunities",
+    "2017",
+  ].map((word, index) => (
+    <motion.span
+      key={index}
+      className={`inline-block mr-2 ${
+        index === 3 || index === 4
+          ? "text-cyan-500"
+          : "text-gray-900"
+      }`}
+      initial={{ opacity: 0, y: 30 }}
+      variants={{
+        hidden: { opacity: 0, y: 30 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.5,
+            ease: "easeOut",
+          },
+        },
+      }}
+    >
+      {word}
+    </motion.span>
+  ))}
+</motion.h1>
 
               {/* DESCRIPTION */}
-              <p className="mt-6 max-w-xl text-base leading-7 text-gray-500">
+              <p className="mt-6 max-w-xl text-base leading-7 text-white bg-[#9CA7BD] pl-4">
                 Build your future with quality technical education, practical training, and industry-focused skills. Learn from experienced instructors, develop real-world expertise, and prepare confidently for your professional career.
               </p>
 
@@ -144,7 +184,7 @@ Technical Skills,
 
   {/* Second Button */}
   <Button
-    text="Join Free Seminar"
+    text="Admission From Film"
     icon={<FaGraduationCap size={17} />}
     variant="secondary"
   />
