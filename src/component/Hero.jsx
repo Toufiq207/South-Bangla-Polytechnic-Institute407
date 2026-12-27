@@ -8,7 +8,7 @@ import { FaArrowRight, FaGraduationCap } from "react-icons/fa";
 import {
   FiAward,
   FiBookOpen,
-  FiCheckCircle,
+  
   FiTrendingUp,
   FiUsers,
   FiMonitor,
@@ -96,20 +96,20 @@ const Hero = () => {
         bg: "bg-amber-50",
       },
     ].map((item, index) => (
-      <div
-        key={index}
-        className="group flex items-center gap-3 cursor-pointer"
-      >
-        <div
-          className={`w-9 h-9 min-w-9 rounded-xl ${item.bg} ${item.color} flex items-center justify-center text-xl group-hover:scale-110 transition-all duration-300`}
-        >
-          {item.icon}
-        </div>
+     <div
+  key={index}
+  className="group flex items-center gap-3 cursor-pointer p-3 rounded-xl hover:bg-cyan-50 transition-all duration-300"
+>
+  <div
+    className={`w-9 h-9 min-w-9 rounded-xl ${item.bg} ${item.color} flex items-center justify-center text-xl group-hover:scale-110 transition-all duration-300`}
+  >
+    {item.icon}
+  </div>
 
-        <span className="text-gray-700 font-semibold text-sm leading-5 group-hover:text-cyan-600 transition-colors duration-300">
-          {item.title}
-        </span>
-      </div>
+  <span className="text-gray-700 font-semibold text-sm leading-5 group-hover:text-cyan-600 transition-colors duration-300">
+    {item.title}
+  </span>
+</div>
     ))}
 
   </div>
