@@ -30,7 +30,7 @@ const Hero = () => {
    <div>
      <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-cyan-50"
+      className="relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-cyan-50 border-b border-black"
     >
       <Container className="py-16 md:py-24">
 
