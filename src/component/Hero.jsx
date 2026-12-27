@@ -27,7 +27,7 @@ const Hero = () => {
 
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-100 text-cyan-700 text-sm font-semibold mb-6">
               <FaGraduationCap />
-              <span>Build Your Future With Dhaka IT</span>
+              <span>Building Skills & Innovation,Shaping Tomorrow With SBPI</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl xl:text-[58px] font-bold font-pop leading-tight text-gray-900">
@@ -63,7 +63,7 @@ const Hero = () => {
             {/* FEATURES */}
             <div className="mt-10 bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-5">
 
-              <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+              <div className="flex flex-wrap justify-between items-center  gap-y-4">
 
                 {[
                   "100% Job Support",
