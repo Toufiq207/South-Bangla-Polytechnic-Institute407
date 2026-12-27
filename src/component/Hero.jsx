@@ -53,7 +53,7 @@ const Hero = () => {
               />
 
               <Button
-                text="Join Free Seminar"
+                text="Admission from filop"
                 icon={<FaGraduationCap className="text-xl text-sky-400" />}
                 className="bg-[#111827] text-white hover:bg-gray-800 transition-all"
               />
@@ -66,9 +66,10 @@ const Hero = () => {
               <div className="flex flex-wrap justify-between items-center  gap-y-4">
 
                 {[
-                  "100% Job Support",
-                  "Live & Offline",
-                  "Govt Certified",
+                  "100% Student Support",
+                  "Live & Offline Classes",
+                  "Government Certified",
+                  "100% Stipend",
                 ].map((item, index) => (
                   <div key={index} className="flex items-center gap-2">
                     <FiCheckCircle className="text-cyan-500 text-lg shrink-0" />
