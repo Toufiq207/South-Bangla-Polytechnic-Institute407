@@ -1,7 +1,13 @@
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Container from "../component/Container";
-import { motion } from "framer-motion";
+import {
+  motion,
+  animate,
+  useInView,
+  useMotionValue,
+  useTransform,
+} from "framer-motion";
 
 import {
   FiGlobe,
@@ -14,38 +20,82 @@ import {
   FiPhoneCall,
 } from "react-icons/fi";
 
+// Statistics Data
 const stats = [
   {
     icon: <FiGlobe />,
-    number: "9+",
+    number: 9,
+    suffix: "+",
     title: "Global Campuses & Hubs",
   },
   {
     icon: <FiAward />,
-    number: "200+",
+    number: 50,
+    suffix: "+",
     title: "Academic Partner Institutions",
   },
   {
     icon: <FiUsers />,
-    number: "40,000+",
+    number: 20000,
+    suffix: "+",
     title: "Graduates & Working Alumni",
   },
   {
     icon: <FiBookOpen />,
-    number: "60+",
+    number: 30,
+    suffix: "+",
     title: "Specialized Career Programs",
   },
   {
     icon: <FiUserCheck />,
-    number: "300+",
+    number: 100,
+    suffix: "+",
     title: "Senior Industry Mentors",
   },
   {
     icon: <FiBriefcase />,
-    number: "250+",
+    number: 50,
+    suffix: "+",
     title: "Hiring Enterprise Partners",
   },
 ];
+
+// Animated Counter Component
+const Counter = ({ number, suffix }) => {
+  const ref = useRef(null);
+
+  const isInView = useInView(ref, {
+    once: true,
+    amount: 0.5,
+  });
+
+  const count = useMotionValue(0);
+
+  const rounded = useTransform(count, (latest) =>
+    Math.round(latest).toLocaleString("en-US")
+  );
+
+  useEffect(() => {
+    if (isInView) {
+      const controls = animate(count, number, {
+        duration: 2.5,
+        ease: "easeOut",
+      });
+
+      return () => controls.stop();
+    }
+  }, [isInView, number, count]);
+
+  return (
+    <h3
+      ref={ref}
+      className="text-lg font-extrabold leading-tight text-sky-600 md:text-xl"
+    >
+      <motion.span>{rounded}</motion.span>
+      {suffix}
+    </h3>
+  );
+};
 
 const About = () => {
   return (
@@ -151,7 +201,7 @@ const About = () => {
               </p>
             </motion.div>
 
-            {/* Statistics */}
+            {/* Animated Statistics */}
             <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5">
               {stats.map((item, index) => (
                 <motion.div
@@ -170,9 +220,10 @@ const About = () => {
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-extrabold leading-tight text-sky-600 md:text-xl">
-                      {item.number}
-                    </h3>
+                    <Counter
+                      number={item.number}
+                      suffix={item.suffix}
+                    />
 
                     <p className="mt-0.5 text-[10px] leading-tight text-gray-600 sm:text-xs">
                       {item.title}
