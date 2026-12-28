@@ -72,18 +72,18 @@ const About = () => {
               >
                 <img
                   src="/src/assets/banner/techone.jpg"
-                  alt="Students learning web development"
-                  className="h-[210px] w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-[250px]"
+                  alt="Students learning technical skills"
+                  className="h-[280px] w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-[320px] md:h-[360px] lg:h-[380px]"
                 />
-
-
               </motion.div>
 
+              {/* Hotline Button */}
               <a
-                href="tel:+8809613337448"
-                className="flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-sky-500 px-2 text-center text-xs font-semibold text-white transition-all duration-300 hover:bg-sky-600"
+                href="tel:+8801742390275"
+                className="flex min-h-[55px] items-center justify-center gap-2 rounded-lg bg-sky-500 px-2 text-center text-xs font-semibold text-white transition-all duration-300 hover:bg-sky-600"
               >
                 <FiPhoneCall className="shrink-0 text-base" />
+
                 <span>
                   HOTLINE NUMBER
                   <br />
@@ -103,15 +103,17 @@ const About = () => {
               >
                 <img
                   src="/src/assets/banner/techtwo .jpg"
-                  alt="Practical IT training session"
-                  className="h-[210px] w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-[250px]"
+                  alt="Practical technical training session"
+                  className="h-[280px] w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-[320px] md:h-[360px] lg:h-[380px]"
                 />
               </motion.div>
 
-              <div className="flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#111827] px-2 text-white">
+              {/* Experience Card */}
+              <div className="flex min-h-[55px] items-center justify-center gap-2 rounded-lg bg-[#111827] px-2 text-white">
                 <span className="text-xl font-bold text-sky-400">
                   20+
                 </span>
+
                 <span className="text-[10px] font-medium leading-tight">
                   Years of Excellence
                   <br />
@@ -131,15 +133,21 @@ const About = () => {
             >
               <span className="inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-sky-600">
                 <span className="h-1.5 w-1.5 rounded-full bg-sky-500"></span>
-                About PeopleNTech
+                About South Bangla Polytechnic
               </span>
 
               <h2 className="mt-3 text-2xl font-bold leading-tight text-gray-900 md:text-3xl">
-Building Technical Skills for a Smarter & Brighter Future
+                Building Technical Skills for a Smarter & Brighter Future
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-gray-500">
-              South Bangla Polytechnic Institute, established in 2017, is committed to providing quality technical and vocational education in Bangladesh. The institute offers government-certified courses, professional diploma programs, and practical, skill-based training to empower students with industry-relevant knowledge, technical expertise, and career opportunities for a successful future.
+                South Bangla Polytechnic Institute, established in 2017, is
+                committed to providing quality technical and vocational
+                education in Bangladesh. The institute offers government-
+                certified courses, professional diploma programs, and
+                practical, skill-based training to empower students with
+                industry-relevant knowledge, technical expertise, and career
+                opportunities for a successful future.
               </p>
             </motion.div>
 
@@ -165,6 +173,7 @@ Building Technical Skills for a Smarter & Brighter Future
                     <h3 className="text-lg font-extrabold leading-tight text-sky-600 md:text-xl">
                       {item.number}
                     </h3>
+
                     <p className="mt-0.5 text-[10px] leading-tight text-gray-600 sm:text-xs">
                       {item.title}
                     </p>
