@@ -111,7 +111,7 @@ const About = () => {
               {/* Experience Card */}
               <div className="flex min-h-[55px] items-center justify-center gap-2 rounded-lg bg-[#111827] px-2 text-white">
                 <span className="text-xl font-bold text-sky-400">
-                  20+
+                  10+
                 </span>
 
                 <span className="text-[10px] font-medium leading-tight">
