@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
 import Container from "../component/Container";
-import Depcart from "../component/Depcart";
+// import Depcart from "../component/Depcart";
 import { motion } from "framer-motion";
 import depdata from "../data/depdata";
 
@@ -114,7 +114,7 @@ const Department = () => {
         </motion.div>
 
         {/* Course Cards */}
-        <Depcart activeTab={activeTab} />
+        {/* <Depcart activeTab={activeTab} /> */}
 
       </Container>
     </section>
