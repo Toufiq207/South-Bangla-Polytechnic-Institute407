@@ -1,8 +1,10 @@
 
 import React, { useState } from "react";
 import Container from "../component/Container";
-import { motion } from "framer-motion";
 import Depcart from "../component/Depcart";
+import { motion } from "framer-motion";
+import depdata from "../data/depdata";
+
 import {
   FiCalendar,
   FiArrowRight,
@@ -14,20 +16,29 @@ import {
 const Department = () => {
   const [activeTab, setActiveTab] = useState("All Batches");
 
+  // Dynamic Tab Counts
   const tabs = [
     {
       name: "All Batches",
-      count: 1,
+      count: depdata.length,
       icon: <FiLayers />,
     },
     {
       name: "Offline / Campus",
-      count: 1,
+      count: depdata.filter(
+        (item) =>
+          item.mode === "Offline / Campus" ||
+          item.mode === "Online/Offline"
+      ).length,
       icon: <FiMonitor />,
     },
     {
       name: "Live Online",
-      count: 1,
+      count: depdata.filter(
+        (item) =>
+          item.mode === "Live Online" ||
+          item.mode === "Online/Offline"
+      ).length,
       icon: <FiWifi />,
     },
   ];
@@ -61,11 +72,12 @@ const Department = () => {
 
           {/* Right Side Tabs */}
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:justify-end">
-            {/* Filter Tabs */}
+
             <div className="flex flex-wrap items-center gap-1 rounded-xl border border-gray-200 bg-gray-100/80 p-1">
               {tabs.map((tab) => (
                 <button
                   key={tab.name}
+                  type="button"
                   onClick={() => setActiveTab(tab.name)}
                   className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-[10px] font-semibold transition-all duration-300 sm:text-xs ${
                     activeTab === tab.name
@@ -89,18 +101,21 @@ const Department = () => {
             </div>
 
             {/* All Schedules */}
-            <a
-              href="#schedules"
+            <button
+              type="button"
+              onClick={() => setActiveTab("All Batches")}
               className="group inline-flex items-center gap-2 whitespace-nowrap text-xs font-bold text-sky-500 transition-colors duration-300 hover:text-sky-700"
             >
               All Schedules
 
               <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
+            </button>
           </div>
         </motion.div>
 
-         <Depcart/>
+        {/* Course Cards */}
+        <Depcart activeTab={activeTab} />
+
       </Container>
     </section>
   );
