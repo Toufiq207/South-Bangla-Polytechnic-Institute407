@@ -71,10 +71,12 @@ const About = () => {
                 className="overflow-hidden rounded-xl"
               >
                 <img
-                  src="/images/training-1.jpg"
+                  src="/src/assets/banner/techone.jpg"
                   alt="Students learning web development"
                   className="h-[210px] w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-[250px]"
                 />
+
+
               </motion.div>
 
               <a
@@ -83,9 +85,9 @@ const About = () => {
               >
                 <FiPhoneCall className="shrink-0 text-base" />
                 <span>
-                  HOTLINE SUPPORT
+                  HOTLINE NUMBER
                   <br />
-                  +0961-333-7448
+                  +8801742390275
                 </span>
               </a>
             </div>
@@ -100,7 +102,7 @@ const About = () => {
                 className="overflow-hidden rounded-xl"
               >
                 <img
-                  src="/images/training-2.jpg"
+                  src="/src/assets/banner/techtwo .jpg"
                   alt="Practical IT training session"
                   className="h-[210px] w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-[250px]"
                 />
@@ -113,7 +115,7 @@ const About = () => {
                 <span className="text-[10px] font-medium leading-tight">
                   Years of Excellence
                   <br />
-                  in IT Training
+                  in Technical Skill Training
                 </span>
               </div>
             </div>
