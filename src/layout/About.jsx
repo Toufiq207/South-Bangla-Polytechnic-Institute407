@@ -20,6 +20,7 @@ import {
   FiPhoneCall,
 } from "react-icons/fi";
 
+
 // Statistics Data
 const stats = [
   {
@@ -248,6 +249,8 @@ const About = () => {
             </motion.a>
           </div>
         </motion.div>
+
+       
       </Container>
     </section>
   );
