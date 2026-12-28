@@ -137,10 +137,7 @@ Building Technical Skills for a Smarter & Brighter Future
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-gray-500">
-                Founded in 2004, PeopleNTech is a premier vocational IT
-                training institute providing practical, project-driven
-                learning, international certifications, and direct job
-                placement support.
+              South Bangla Polytechnic Institute, established in 2017, is committed to providing quality technical and vocational education in Bangladesh. The institute offers government-certified courses, professional diploma programs, and practical, skill-based training to empower students with industry-relevant knowledge, technical expertise, and career opportunities for a successful future.
               </p>
             </motion.div>
 
