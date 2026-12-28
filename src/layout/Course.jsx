@@ -42,7 +42,7 @@ const Course = () => {
           viewport={{ once: true, amount: 0.3 }}
         >
           <Heading
-            intro="Our Courses"
+            intro="ADMISSION OPEN"
             text="Learn Skills That Matter"
             para="Explore industry-focused courses designed to help you develop practical skills and build a strong foundation for your professional career."
           />
