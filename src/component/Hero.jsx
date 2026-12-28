@@ -27,6 +27,9 @@ import {
   FiDatabase,
   FiSmartphone,
   FiBookOpen,
+  FiCpu,
+  FiLayers,
+  FiZap,
 } from "react-icons/fi";
 
 import { Departmetcard } from "./Departmetcard";
@@ -106,39 +109,54 @@ const Hero = () => {
   ];
 
   // DEPARTMENTS
-  const departments = [
-    {
-      dep: "Web Development",
-      para: "Learn Web Development",
-      icon: <FiCode />,
-    },
-    {
-      dep: "Graphic Design",
-      para: "Creative Design Skills",
-      icon: <FiPenTool />,
-    },
-    {
-      dep: "Digital Marketing",
-      para: "Digital Marketing Skills",
-      icon: <FiTrendingUp />,
-    },
-    {
-      dep: "Computer Office",
-      para: "Office Application Training",
-      icon: <FiMonitor />,
-    },
-    {
-      dep: "Database Management",
-      para: "Learn Database Skills",
-      icon: <FiDatabase />,
-    },
-    {
-      dep: "App Development",
-      para: "Mobile App Development",
-      icon: <FiSmartphone />,
-    },
-  ];
-
+const departments = [
+   {
+    dep: "Computer Technology",
+    para: "Computer Engineering & Technology",
+    icon: <FiCpu />,
+  },
+  {
+    dep: "Civil Technology",
+    para: "Civil Engineering & Construction",
+    icon: <FiLayers />,
+  },
+  {
+    dep: "Electrical Technology",
+    para: "Electrical Engineering & Technology",
+    icon: <FiZap />,
+  },
+  {
+    dep: "Web Development",
+    para: "Learn Web Development",
+    icon: <FiCode />,
+  },
+  {
+    dep: "Graphic Design",
+    para: "Creative Design Skills",
+    icon: <FiPenTool />,
+  },
+  {
+    dep: "Digital Marketing",
+    para: "Digital Marketing Skills",
+    icon: <FiTrendingUp />,
+  },
+  {
+    dep: "Computer Office",
+    para: "Office Application Training",
+    icon: <FiMonitor />,
+  },
+  {
+    dep: "Database Management",
+    para: "Learn Database Skills",
+    icon: <FiDatabase />,
+  },
+  {
+    dep: "App Development",
+    para: "Mobile App Development",
+    icon: <FiSmartphone />,
+  },
+ 
+];
   
 const departmentTitle = "Explore Our Departments";
   // DESCRIPTION
